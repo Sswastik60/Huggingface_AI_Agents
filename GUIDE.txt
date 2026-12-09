@@ -1,0 +1,94 @@
+GROQ SETUP FOR HUGGING FACE AI AGENTS COURSE (WINDOWS)
+
+1. GET A GROQ API KEY
+
+Visit https://console.groq.com/, sign in, and create an API key.
+Store it privately. Never commit or upload your key to GitHub.
+
+2. OPEN YOUR PROJECT FOLDER
+
+Open PowerShell and navigate to your project:
+
+    cd path\to\your\project
+
+If the project has a virtual environment, activate it:
+
+    .\.venv\Scripts\Activate.ps1
+
+3. INSTALL THE PACKAGES
+
+Using pip:
+
+    pip install "smolagents[litellm]"
+
+Or, if your project uses uv:
+
+    uv add "smolagents[litellm]"
+
+4. SET THE API KEY
+
+In PowerShell, replace the placeholder with your key:
+
+    $env:GROQ_API_KEY="paste-your-api-key-here"
+
+This sets the key only for the current PowerShell session. Set it again
+when you open a new terminal.
+
+5. CREATE AND TEST AN AGENT
+
+Create a file named groq_agent.py containing:
+
+    from smolagents import CodeAgent, LiteLLMModel
+
+    # Connect to a model hosted by Groq
+    model = LiteLLMModel(
+        model_id="groq/llama-3.3-70b-versatile",
+    )
+
+    # Create an agent
+    agent = CodeAgent(
+        tools=[],
+        model=model,
+    )
+
+    # Test it
+    agent.run("What is 25 multiplied by 4?")
+
+Run it using:
+
+    python groq_agent.py
+
+Or, with uv:
+
+    uv run python groq_agent.py
+
+The agent should return 100.
+
+6. USE IT IN THE COURSE
+
+When a course exercise creates an InferenceClientModel, you can try
+replacing its model setup with:
+
+    from smolagents import LiteLLMModel
+
+    model = LiteLLMModel(
+        model_id="groq/llama-3.3-70b-versatile",
+    )
+
+Pass this model to the course's agent. Some exercises require a specific
+model, capability, or Hugging Face service, so this may not work everywhere.
+
+NEXT TIME
+
+Open your project, activate the virtual environment if needed, set your
+GROQ_API_KEY in the new terminal, and run your Python file. You do not need
+to reinstall packages each time in the same environment.
+
+TROUBLESHOOTING
+
+- Rate limit: Wait and retry; see https://console.groq.com/docs/rate-limits
+- Model not found: Check https://console.groq.com/docs/models for an available
+  model ID. Keep the groq/ prefix when using LiteLLMModel.
+- Missing API key: Set GROQ_API_KEY in the same terminal before running Python.
+- Groq runs in the cloud, so an internet connection is required. Free-tier
+  usage has limits. Ollama is an alternative for running a model locally.
