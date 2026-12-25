@@ -1,0 +1,10 @@
+1. **LLM:** An AI model trained on large amounts of text to understand and generate language. Most use the **Transformer** architecture.
+2. **Tokens:** Pieces of text, such as whole words, parts of words, or punctuation.
+3. **Next-token prediction:** The model predicts one token at a time using the previous tokens. This is called **autoregressive generation**.
+4. **Transformer types:** **Encoders** create representations of input; **decoders** generate text; **encoder–decoders** process input and generate an output.
+5. **Attention:** Helps the model identify relevant parts of the input when processing information.
+6. **Context window:** The maximum number of tokens the model can consider at once.
+7. **Special tokens:** Mark parts of a sequence; an **EOS token** can signal the model to stop generating.
+8. **Prompt:** The input given to an LLM. Clear instructions help guide its response.
+9. **Training and use:** LLMs are pre-trained on large datasets and may be fine-tuned for specific tasks. They can run locally or through a cloud API.
+10. **LLMs in agents:** The LLM acts as the agent’s “brain,” helping it understand instructions, plan, and decide which tools to use.
