@@ -1,0 +1,15 @@
+These are **frameworks for building AI applications and agents**:
+
+1. **smolagents — simple AI agents**  
+   A lightweight Hugging Face framework for creating agents that use tools to complete tasks.  
+   **Example:** An agent searches the web, calculates the result, and answers your question.
+
+2. **LlamaIndex — AI connected to your data**  
+   A framework for building applications that retrieve and use information from documents, databases, and other sources.  
+   **Example:** Upload your lecture PDFs and ask questions; the app retrieves relevant passages to answer.
+
+3. **LangGraph — controlled agent workflows**  
+   A framework for building agents as a **graph of steps**, with branching, memory, and loops.  
+   **Example:** A coding agent writes code → runs tests → fixes errors → repeats until the tests pass.
+
+**Remember:** smolagents = simple agents; LlamaIndex = data retrieval; LangGraph = agent workflows.
