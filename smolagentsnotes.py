@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from smolagents import CodeAgent, OpenAIServerModel
+from smolagents import CodeAgent, OpenAIServerModel,DuckDuckGoSearchTool
 
 # Load variables from a local .env file if present
 load_dotenv()
@@ -22,8 +22,8 @@ model = OpenAIServerModel(
 )
 
 # Create an agent with no tools
-agent = CodeAgent(tools=[], model=model)
+agent = CodeAgent(tools=[DuckDuckGoSearchTool()], model=model)
 
-# Run the agent with a task
-result = agent.run("Calculate the sum of numbers from 1 to 10")
+# Now the agent can search the web!
+result = agent.run("What is the current weather in Paris?")
 print(result)

@@ -8,3 +8,42 @@
 8. **Prompt:** The input given to an LLM. Clear instructions help guide its response.
 9. **Training and use:** LLMs are pre-trained on large datasets and may be fine-tuned for specific tasks. They can run locally or through a cloud API.
 10. **LLMs in agents:** The LLM acts as the agent’s “brain,” helping it understand instructions, plan, and decide which tools to use.
+
+
+---------------------
+WORKFLOWS=fixed tasks
+AGENTS=dynamic decisions
+AUGMENTED LLM = llm with rag+tools+memory
+PROMPT chaining= break tasksinto sequential allm calls
+Routing
+PARALLELIZATION
+ORCHESTRATOR
+EVALUATOR 
+OPTIMIZER 
+WORKER
+AUTONOMUS AGENTS
+AGENT COMPUTER INTERFACE
+START SIMPLE ADD COMPLEXITY ONLY WHEN NECCESSARY
+
+//NOTES
+Building Effective Agents — Anthropic (Quick Revision)
+10 key points from the article:
+1. Workflows vs. Agents: Workflows follow predefined steps, while agents dynamically decide their actions and tool usage.
+2. Augmented LLM: An LLM enhanced with retrieval (RAG), tools, and memory.
+3. Prompt Chaining: Break a task into sequential LLM calls.
+   Example: Generate content → Review → Translate.
+4. Routing: Classify requests and direct them to specialized models or processes.
+   Example: Customer query → Technical support or Billing.
+5. Parallelization: Execute multiple LLM tasks simultaneously to improve speed or gather different perspectives.
+   Example: Multiple agents reviewing code.
+6. Orchestrator–Workers: A central LLM dynamically divides tasks among specialized worker agents.
+   Example: Coding agent delegates frontend and backend tasks.
+7. Evaluator–Optimizer: One LLM generates output, another evaluates it, and the process repeats to improve quality.
+   Example: Generate code → Review → Improve.
+8. Autonomous Agents: Agents independently plan, execute tools, observe results, and adjust their actions until completion or a stopping condition.
+9. Agent–Computer Interface (ACI): Tools should have clear descriptions, structured inputs, and well-defined parameters to reduce errors.
+10. Core Principle: Start simple. Add complexity only when necessary. Prioritize transparency, testing, and reliable tool integration.
+Most Important Concept
+Agent Loop:
+
+User Task → LLM → Tool Call → Observation → LLM → Repeat → Final Answer
