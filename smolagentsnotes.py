@@ -16,7 +16,7 @@ if not api_key:
 
 # Initialize a model using Groq's OpenAI-compatible API
 model = OpenAIServerModel(
-    model_id="llama-3.3-70b-versatile",
+    model_id="qwen/qwen3.8-27b",
     api_base="https://api.groq.com/openai/v1",
     api_key=api_key,
 )
