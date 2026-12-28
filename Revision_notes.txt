@@ -47,3 +47,200 @@ Most Important Concept
 Agent Loop:
 
 User Task → LLM → Tool Call → Observation → LLM → Repeat → Final Answer
+
+//HOW TO BUILD GOOD AGENTS
+
+
+## Building Good Agents — Hugging Face (Quick Revision)
+
+**10 key points from the tutorial:**
+
+1. **Keep Agents Simple:** Minimize unnecessary LLM calls to reduce cost, latency, and errors.
+
+2. **Combine Tools:** Merge related tools into one when possible.  
+   *Example:* Weather API + Location API → One unified tool.
+
+3. **Deterministic Functions:** Prefer predictable Python functions over LLM decisions for tasks that don't require reasoning.
+
+4. **Clear Instructions:** Provide specific tasks and sufficient context to prevent confusion and incorrect actions.
+
+5. **Tool Descriptions:** Clearly define each tool's purpose, parameters, input formats, and expected outputs.
+
+6. **Error Logging:** Return meaningful error messages so agents can identify mistakes and correct them.
+
+7. **Additional Arguments:** Use `additional_args` to provide extra information such as images, strings, or other objects.
+
+8. **Use Better Models:** If an agent struggles despite having sufficient information, try a more capable LLM.
+
+9. **Customize Instructions:** Use `instructions` to add permanent guidance. Modify system prompt templates only when necessary.
+
+10. **Planning:** Use `planning_interval` to make agents periodically reassess information and update their plans.
+
+### Important Code Examples
+
+**1. Add custom instructions**
+```python
+agent = CodeAgent(
+    tools=[],
+    model=model,
+    instructions="Always explain your answers clearly."
+)
+```
+
+**2. Enable periodic planning**
+```python
+agent = CodeAgent(
+    tools=[],
+    model=model,
+    planning_interval=3
+)
+```
+The agent revisits its plan every three steps.
+
+**3. Pass additional context**
+```python
+agent.run(
+    "Summarize this information",
+    additional_args={"data": "AI agents use tools."}
+)
+```
+
+### Key Takeaway
+
+**Good Agent = Simple Workflow + Clear Instructions + Well-Designed Tools + Error Handling + Effective Planning**
+
+An important connection to **context engineering**: an agent can only make decisions using the information available in its context. Better tool outputs, instructions, and observations help it make better decisions.
+
+**Source:** [Hugging Face](https://huggingface.co/docs/smolagents/tutorials/building_good_agents)
+
+
+
+
+//LANGGRAPH
+## LangGraph Overview — Quick Revision
+
+**10 key points from the official documentation:**
+
+1. **LangGraph:** A low-level framework for building **stateful, long-running AI agents** with controlled workflows.
+
+2. **Graph Architecture:** Workflows consist of **Nodes, Edges, and State**.
+
+3. **Nodes:** Functions that perform tasks, such as calling an LLM, executing tools, or processing data.
+
+4. **Edges:** Connections that determine which node executes next. Conditional edges enable branching and loops.
+
+5. **State:** Shared information passed between nodes and updated throughout execution.
+
+6. **Persistence:** Saves agent state using checkpoints, allowing workflows to resume after interruptions or failures.
+
+7. **Human-in-the-Loop:** Allows agents to pause and request human approval or intervention before continuing.
+
+8. **Memory:** Supports short-term conversation context and long-term information across sessions.
+
+9. **Streaming:** Provides real-time updates, including generated tokens, state changes, and execution events.
+
+10. **LangGraph vs. LangChain:** LangChain simplifies model and tool integration, while LangGraph provides greater control over **execution flow, state, and agent orchestration**. [Docs by LangChain](https://docs.langchain.com/oss/python/langgraph/overview)
+
+### Important Code Example
+
+```python
+from langgraph.graph import StateGraph, MessagesState, START, END
+
+def chatbot(state: MessagesState):
+    return {"messages": [{"role": "ai", "content": "Hello!"}]}
+
+graph = StateGraph(MessagesState)
+
+graph.add_node("chatbot", chatbot)
+graph.add_edge(START, "chatbot")
+graph.add_edge("chatbot", END)
+
+app = graph.compile()
+
+print(app.invoke({
+    "messages": [{"role": "user", "content": "Hi!"}]
+}))
+```
+
+**Code explanation:**
+- `StateGraph`: Creates a workflow with shared state.
+- `MessagesState`: Stores conversation messages.
+- `add_node()`: Registers a function as a graph node.
+- `add_edge()`: Defines the execution path.
+- `compile()`: Converts the graph definition into an executable workflow.
+- `invoke()`: Executes the workflow.
+
+### Real-World Example
+
+**AI Coding Agent:**
+
+`START → Generate Code → Run Tests → Evaluate Results`
+
+If tests fail → Fix Code → Run Tests Again.
+
+If tests pass → `END`
+
+### Key Takeaway
+
+**LangGraph = Nodes + Edges + State + Memory + Controlled Execution**
+
+Unlike a basic agent loop, LangGraph lets you explicitly define how an agent moves between tasks, handles errors, and resumes execution.
+penAI Function Calling — Quick Revision
+10 key points from the official documentation:
+
+Function Calling (Tool Calling): Allows LLMs to interact with external APIs, databases, and functions to perform tasks beyond text generation.
+
+Tool Definition: Each function is described using its name, description, and parameters, typically defined through a JSON schema.
+
+JSON Schema: Specifies the expected input structure, data types, and required parameters for a function.
+
+Tool Selection: The LLM decides whether to call a tool based on the user's request and the available tool descriptions.
+
+Tool Execution: The LLM does not execute custom functions itself. It generates a function call, which your application executes.
+
+Tool Response: The application sends the function's output back to the LLM so it can generate an informed response.
+
+Tool Calling Flow:
+User → LLM → Function Call → Execute Function → Tool Output → LLM → Final Answer
+
+Strict Mode: Setting strict=True helps ensure generated function arguments follow the defined JSON schema.
+
+Tool Choice: The tool_choice parameter controls tool usage. Common options include auto, required, and none.
+
+Parallel Function Calling: Models can request multiple tool calls in a single response, allowing independent tasks to be handled together. 
+
+Important Python Example
+A simple function that an AI agent could use:
+
+def get_weather(location):
+    return f"The weather in {location} is sunny."
+
+Describe the tool to the model:
+
+tools = [{
+    "type": "function",
+    "name": "get_weather",
+    "description": "Get weather information for a location",
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "location": {"type": "string"}
+        },
+        "required": ["location"],
+        "additionalProperties": False
+    },
+    "strict": True
+}]
+
+How it works:
+
+When the user asks, "What's the weather in London?", the model can request:
+
+{
+    "name": "get_weather",
+    "arguments": {
+        "location": "London"
+    }
+}
+
+Your application executes the Python function and sends its result back to the model.
